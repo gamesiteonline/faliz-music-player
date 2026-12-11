@@ -5,7 +5,6 @@ import {
   Clock,
   FileCheck2,
   FolderX,
-  Globe2,
   HardDrive,
   Info,
   Palette,
@@ -109,21 +108,12 @@ const SOCIAL_LINKS: {
 ];
 
 const SocialIcon: React.FC<{ src: string; label: string }> = ({ src, label }) => {
-  const [failed, setFailed] = useState(false);
-
   return (
-    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 overflow-hidden">
-      {!failed ? (
-        <img
-          src={src}
-          alt=""
-          aria-hidden="true"
-          onError={() => setFailed(true)}
-          className="w-full h-full rounded-lg object-contain"
-        />
-      ) : (
-        <Globe2 aria-label={`${label} icon`} className="w-4 h-4 text-[#E9D5FF]" />
-      )}
+    <span
+      aria-label={`${label} icon`}
+      className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 overflow-hidden"
+    >
+      <img src={src} alt="" aria-hidden="true" className="w-full h-full rounded-lg object-contain" />
     </span>
   );
 };

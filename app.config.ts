@@ -30,7 +30,7 @@ const env = {
   // App branding - update these values directly (do not use env vars)
   appName: "FALIZ MUSIC",
   appSlug: "faliz-music-player-t257985038104221",
-  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664140772989/OWUbUUfBqcgUGabV.jpg",
+  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664140772989/qWJdTeHbCkSsdeBe.png",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,

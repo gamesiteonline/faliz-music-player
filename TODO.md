@@ -1,0 +1,10 @@
+# FALIZ MUSIC delivery outcomes
+
+- [ ] **Branding and managed mobile shell** — Use the supplied FALIZ MUSIC icon and artwork, preserve the fixed Expo Router / React Native / TypeScript managed mobile stack, keep portrait one-handed layouts, and attribute the app to Gamesiteonline in Tanzania without changing the platform-generated application identifier.
+- [ ] **Offline-first profile and local persistence** — On first launch, request a local display name; allow editing it later in Settings; persist profile data, favorites, playlists, listening history, play counts, queue, and playback preferences locally; provide a confirmed clear-all-local-data action and privacy/storage notes.
+- [ ] **Home listening dashboard** — Present current-session copy, artwork-backed hero content, library rails, recent history, favorites, moods, playlists, and a polished honest empty-library state with no shipped sample music and an action to add local tracks.
+- [ ] **Library organization** — Provide search, filters, sorting, browse categories, track-row interactions, and an import/add-local-tracks affordance without claiming Android MediaStore scanning in the managed build.
+- [ ] **Playlists and collections** — Support local playlist creation, renaming, deletion, adding/removing tracks, and play or shuffle actions, with usable empty states.
+- [ ] **Playback and queue experience** — Provide mini-player and full-screen Now Playing surfaces with artwork, progress, play/pause, skip, shuffle, repeat, queue controls, favorite state, lyrics entry point, playback speed, and sleep-timer controls; keep unsupported native playback integrations honest.
+- [ ] **Settings and privacy** — Include profile editing, playback preferences, sleep timer, storage/privacy policy access, capability disclaimers, and app information including Gamesiteonline/Tanzania attribution.
+- [ ] **Validation and checkpoint readiness** — Run `pnpm check`, `pnpm lint`, `pnpm test`, and web export validation; verify the managed listeners and phone-sized Preview; commit the ready source to the canonical `main` branch.

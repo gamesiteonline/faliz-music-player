@@ -12,7 +12,6 @@ import {
   Play,
   RotateCcw,
   Search,
-  Share2,
   ShieldCheck,
   Sliders,
   Trash2,
@@ -149,7 +148,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [excludeInput, setExcludeInput] = useState('');
   const [profileNameDraft, setProfileNameDraft] = useState(preferences.profileName);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
-  const [shareCopied, setShareCopied] = useState(false);
 
   useEffect(() => {
     if (initialSection) {
@@ -654,29 +652,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     );
   }
 
-  const handleShareApp = async () => {
-    const shareUrl = window.location.origin;
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'FALIZ MUSIC',
-          text: 'Check out FALIZ MUSIC — offline music player by GameSiteOnline.',
-          url: shareUrl,
-        });
-        return;
-      } catch {
-        // User dismissed native share sheet or share unavailable; fall back to clipboard
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setShareCopied(true);
-      window.setTimeout(() => setShareCopied(false), 2500);
-    } catch {
-      setShareCopied(false);
-    }
-  };
-
   if (subPage === 'about') {
     return (
       <div className="space-y-6 pb-10">
@@ -701,34 +676,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               Fahad Mohamed · GameSiteOnline
             </p>
           </div>
-        </section>
-
-        {/* Share Card */}
-        <section className="rounded-[24px] glass-surface overflow-hidden">
-          <button
-            type="button"
-            onClick={() => void handleShareApp()}
-            className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-white/[0.08] transition-colors min-h-[58px]"
-          >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-[#E9D5FF] shrink-0">
-                {shareCopied ? (
-                  <Check className="w-4.5 h-4.5 text-emerald-300" />
-                ) : (
-                  <Share2 className="w-4.5 h-4.5" />
-                )}
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-white">
-                  {shareCopied ? 'App Link Copied!' : 'Share FALIZ MUSIC'}
-                </p>
-                <p className="text-xs text-[#C4B5FD] truncate">
-                  Share this offline music player with friends
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="w-5 h-5 text-[#C4B5FD] shrink-0" />
-          </button>
         </section>
 
         {/* Social Media & Contact */}
@@ -941,7 +888,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <SettingsRow
           icon={Info}
           title="About FALIZ MUSIC"
-          subtitle="Version 1.0.0 · Share, Privacy Policy & Terms"
+          subtitle="Version 1.0.0 · Privacy Policy & Terms"
           onClick={() => setSubPage('about')}
         />
 

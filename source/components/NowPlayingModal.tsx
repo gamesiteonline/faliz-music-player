@@ -5,6 +5,7 @@ import {
   ArrowUp,
   ChevronDown,
   ChevronUp,
+  Disc3,
   FileText,
   Heart,
   Info,
@@ -27,7 +28,7 @@ import { useMusic } from '../context/MusicContext';
 import { parseLrcContent } from '../services/metadataParser';
 import type { DetailViewState, NavTab, SettingsSubPage, Track } from '../types/music';
 import { extractArtworkPalette, type ArtworkPalette } from '../utils/colorExtractor';
-import { DEFAULT_COVER_ART, formatDuration } from '../utils/formatters';
+import { formatDuration } from '../utils/formatters';
 import { ArtworkTile } from './ArtworkTile';
 import { PlayingEqualizerBars } from './ui/GlassPrimitives';
 
@@ -90,12 +91,19 @@ export const NowPlayingModal: React.FC<NowPlayingModalProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lrcFileInputRef = useRef<HTMLInputElement>(null);
 
-  const backdropSrc = currentTrack?.artworkDataUrl || DEFAULT_COVER_ART;
+  const backdropSrc = currentTrack?.artworkDataUrl ?? null;
 
   useEffect(() => {
     if (!isNowPlayingOpen || !currentTrack) return;
     let active = true;
-    void extractArtworkPalette(currentTrack.artworkDataUrl || DEFAULT_COVER_ART).then((res) => {
+    if (!currentTrack.artworkDataUrl) {
+      setPalette({
+        primary: 'rgba(168, 85, 247, 0.48)',
+        secondary: 'rgba(59, 130, 246, 0.42)',
+      });
+      return;
+    }
+    void extractArtworkPalette(currentTrack.artworkDataUrl).then((res) => {
       if (active) setPalette(res);
     });
     return () => {
@@ -233,12 +241,14 @@ export const NowPlayingModal: React.FC<NowPlayingModalProps> = ({
         >
           {/* Dynamic artwork-driven ambient aura */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            <img
-              src={backdropSrc}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover scale-125 blur-3xl opacity-25 transition-opacity duration-700"
-            />
+            {backdropSrc && (
+              <img
+                src={backdropSrc}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover scale-125 blur-3xl opacity-25 transition-opacity duration-700"
+              />
+            )}
             <div
               className="absolute inset-0 transition-all duration-700"
               style={{
@@ -300,12 +310,18 @@ export const NowPlayingModal: React.FC<NowPlayingModalProps> = ({
                   />
                 )}
                 <div className="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-[#D8B4FE]/45 shadow-[0_24px_64px_rgba(6,4,28,0.75)]">
-                  <img
-                    src={backdropSrc}
-                    alt={currentTrack.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                  {backdropSrc ? (
+                    <img
+                      src={backdropSrc}
+                      alt={currentTrack.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#35166E] to-[#120A33] text-[#C4B5FD]">
+                      <Disc3 className="w-1/3 h-1/3 opacity-80" />
+                    </div>
+                  )}
                 </div>
               </motion.div>
 

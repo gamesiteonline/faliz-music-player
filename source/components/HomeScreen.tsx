@@ -18,7 +18,7 @@ import type {
   SortOrder,
   Track,
 } from '../types/music';
-import { DEFAULT_COVER_ART, HERO_BACKDROP_ART, formatDuration } from '../utils/formatters';
+import { HERO_BACKDROP_ART, formatDuration } from '../utils/formatters';
 import { PlayingEqualizerBars, SectionHeader, SongRow } from './ui/GlassPrimitives';
 
 interface HomeScreenProps {
@@ -233,7 +233,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             {featuredTrack && (
               <div className="hidden sm:block w-16 h-16 rounded-2xl overflow-hidden border border-white/25 shrink-0 shadow-lg">
                 <img
-                  src={featuredTrack.artworkDataUrl || DEFAULT_COVER_ART}
+                  src={featuredTrack.artworkDataUrl || undefined}
                   alt={featuredTrack.title}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
@@ -417,7 +417,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       >
                         <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/20 shadow-lg">
                           <img
-                            src={t.artworkDataUrl || DEFAULT_COVER_ART}
+                            src={t.artworkDataUrl || undefined}
                             alt={t.title}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -473,7 +473,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     >
                       <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/20 shadow-lg">
                         <img
-                          src={t.artworkDataUrl || DEFAULT_COVER_ART}
+                          src={t.artworkDataUrl || undefined}
                           alt={t.title}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -522,7 +522,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   >
                     <div className="aspect-square rounded-xl overflow-hidden border border-white/15">
                       <img
-                        src={album.artwork || DEFAULT_COVER_ART}
+                        src={album.artwork || undefined}
                         alt={album.name}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -559,7 +559,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     className="rounded-2xl glass-surface p-4 flex items-center gap-3 text-left hover:bg-white/[0.14] transition-colors"
                   >
                     <img
-                      src={g.artwork || DEFAULT_COVER_ART}
+                      src={g.artwork || undefined}
                       alt={g.name}
                       referrerPolicy="no-referrer"
                       className="w-11 h-11 rounded-xl object-cover border border-white/15 shrink-0"

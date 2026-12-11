@@ -29,6 +29,5 @@ export function getTimeGreeting(): string {
   return 'Good evening';
 }
 
-export const DEFAULT_COVER_ART = '/src/assets/images/faliz_default_cover_1796835562411.jpg';
 export const APP_ICON_ART = '/src/assets/images/faliz_app_icon_1796835562146.jpg';
 export const HERO_BACKDROP_ART = '/src/assets/images/faliz_hero_backdrop_1796835563060.jpg';

@@ -52,6 +52,25 @@
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
+
+  .faliz-mobile-main {
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .faliz-mobile-main--player {
+    padding-bottom: calc(11.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .faliz-mobile-fixed-stack {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 1024px) {
+    .faliz-mobile-main,
+    .faliz-mobile-main--player {
+      padding-bottom: 0;
+    }
+  }
 }
 
 /* Deep Violet / Royal Navy Ambient Gradient Canvas */

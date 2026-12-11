@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Disc3 } from 'lucide-react';
-import { DEFAULT_COVER_ART } from '../utils/formatters';
 
 interface ArtworkTileProps {
   src?: string | null;
@@ -18,15 +17,19 @@ export const ArtworkTile: React.FC<ArtworkTileProps> = ({
   isPlaying = false,
 }) => {
   const [failed, setFailed] = useState(false);
-  const effectiveSrc = !failed && src ? src : DEFAULT_COVER_ART;
+  const hasArtwork = Boolean(src && !failed);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   return (
     <div
       className={`relative shrink-0 overflow-hidden bg-[#1D1142] border border-[#D8B4FE]/20 ${sizeClass} ${radiusClass}`}
     >
-      {!failed ? (
+      {hasArtwork ? (
         <img
-          src={effectiveSrc}
+          src={src ?? undefined}
           alt={alt}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}

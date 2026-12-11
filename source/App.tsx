@@ -191,8 +191,8 @@ const FalizMusicShell: React.FC = () => {
       {/* Main Content Stage */}
       <div className="flex-1 flex flex-col min-w-0 relative z-10">
         <main
-          className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 ${
-            currentTrack ? 'pb-44 lg:pb-28' : 'pb-28 lg:pb-12'
+          className={`faliz-mobile-main flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 ${
+            currentTrack ? 'faliz-mobile-main--player pb-44 lg:pb-28' : 'pb-28 lg:pb-12'
           }`}
         >
           <AnimatePresence mode="wait">
@@ -259,7 +259,7 @@ const FalizMusicShell: React.FC = () => {
       </div>
 
       {/* Mobile Persistent Mini-Player + 4-Destination Floating Translucent Bottom Nav */}
-      <div className="lg:hidden fixed bottom-3 left-3.5 right-3.5 z-30 flex flex-col items-center gap-2 pointer-events-none">
+      <div className="faliz-mobile-fixed-stack lg:hidden fixed left-3.5 right-3.5 z-30 flex flex-col items-center gap-2 pointer-events-none">
         {currentTrack && (
           <div className="w-full max-w-md pointer-events-auto">
             <MiniPlayer />

@@ -249,7 +249,7 @@ export class FalizAudioEngine {
     if (!('mediaSession' in navigator)) return;
     const artwork = track.artworkDataUrl
       ? [{ src: track.artworkDataUrl, sizes: '512x512', type: 'image/jpeg' }]
-      : [{ src: '/src/assets/images/faliz_default_cover_1796835562411.jpg', sizes: '512x512', type: 'image/jpeg' }];
+      : [];
 
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track.title,

@@ -5,6 +5,7 @@ import {
   Clock,
   FileCheck2,
   FolderX,
+  Globe2,
   HardDrive,
   Info,
   Palette,
@@ -106,6 +107,26 @@ const SOCIAL_LINKS: {
     external: false,
   },
 ];
+
+const SocialIcon: React.FC<{ src: string; label: string }> = ({ src, label }) => {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+      {!failed ? (
+        <img
+          src={src}
+          alt=""
+          aria-hidden="true"
+          onError={() => setFailed(true)}
+          className="w-full h-full rounded-lg object-contain"
+        />
+      ) : (
+        <Globe2 aria-label={`${label} icon`} className="w-4 h-4 text-[#E9D5FF]" />
+      )}
+    </span>
+  );
+};
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   initialSection,
@@ -731,11 +752,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 title={`${item.label} (${item.handle})`}
                 className="rounded-2xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 p-3 flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[82px]"
               >
-                <img
-                  src={item.iconSrc}
-                  alt={item.label}
-                  className="w-8 h-8 rounded-lg object-contain shrink-0"
-                />
+                <SocialIcon src={item.iconSrc} label={item.label} />
                 <span className="text-[11px] font-medium text-[#E9D5FF] leading-tight">
                   {item.label}
                 </span>
@@ -949,11 +966,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 title={`${item.label} (${item.handle})`}
                 className="rounded-2xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 py-2.5 px-2 flex flex-col items-center justify-center gap-1.5 text-center transition-colors"
               >
-                <img
-                  src={item.iconSrc}
-                  alt={item.label}
-                  className="w-7 h-7 rounded-lg object-contain shrink-0"
-                />
+                <SocialIcon src={item.iconSrc} label={item.label} />
                 <span className="text-[10px] font-medium text-[#E9D5FF] leading-tight">
                   {item.label}
                 </span>

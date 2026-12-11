@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useMusic } from '../context/MusicContext';
 import type { NavTab, Playlist, Track } from '../types/music';
-import { DEFAULT_COVER_ART, formatDuration } from '../utils/formatters';
+import { formatDuration } from '../utils/formatters';
 import { ArtworkTile } from './ArtworkTile';
 import {
   PageHeader,
@@ -106,13 +106,13 @@ export const PlaylistsScreen: React.FC<PlaylistsScreenProps> = ({
     );
   }, [tracks, pickerQuery]);
 
-  const resolvePlaylistCover = (pl: Playlist): string => {
+  const resolvePlaylistCover = (pl: Playlist): string | undefined => {
     if (pl.coverImageDataUrl) return pl.coverImageDataUrl;
     for (const tid of pl.trackIds) {
       const found = tracks.find((t) => t.id === tid);
       if (found?.artworkDataUrl) return found.artworkDataUrl;
     }
-    return DEFAULT_COVER_ART;
+    return undefined;
   };
 
   const resolvePlaylistMosaic = (pl: Playlist): string[] => {
@@ -233,7 +233,7 @@ export const PlaylistsScreen: React.FC<PlaylistsScreenProps> = ({
                   </div>
                 ) : (
                   <img
-                    src={activePlaylist ? resolvePlaylistCover(activePlaylist) : DEFAULT_COVER_ART}
+                    src={activePlaylist ? resolvePlaylistCover(activePlaylist) : undefined}
                     alt={activePlaylist?.name ?? 'Playlist'}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"

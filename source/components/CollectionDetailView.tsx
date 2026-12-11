@@ -3,7 +3,7 @@ import { Disc3, Play, Shuffle, X } from 'lucide-react';
 import { useMusic } from '../context/MusicContext';
 import type { DetailViewState, Track } from '../types/music';
 import { extractArtworkPalette } from '../utils/colorExtractor';
-import { DEFAULT_COVER_ART, formatDuration } from '../utils/formatters';
+import { formatDuration } from '../utils/formatters';
 import { ArtworkTile } from './ArtworkTile';
 import { PageHeader, SectionHeader, SongRow } from './ui/GlassPrimitives';
 
@@ -198,7 +198,7 @@ export const CollectionDetailView: React.FC<CollectionDetailViewProps> = ({
               }`}
             >
               <img
-                src={resolved.artwork || DEFAULT_COVER_ART}
+                src={resolved.artwork || undefined}
                 alt={resolved.title}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -263,7 +263,7 @@ export const CollectionDetailView: React.FC<CollectionDetailViewProps> = ({
               >
                 <div className="aspect-square rounded-xl overflow-hidden border border-white/15">
                   <img
-                    src={alb.artwork || DEFAULT_COVER_ART}
+                    src={alb.artwork || undefined}
                     alt={alb.name}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

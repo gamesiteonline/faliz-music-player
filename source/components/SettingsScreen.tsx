@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import {
   Check,
   ChevronRight,
@@ -54,7 +55,7 @@ const SOCIAL_LINKS: {
   label: string;
   handle: string;
   href: string;
-  iconSrc: string;
+  iconName: React.ComponentProps<typeof Ionicons>['name'];
   external: boolean;
 }[] = [
   {
@@ -62,7 +63,7 @@ const SOCIAL_LINKS: {
     label: 'WhatsApp',
     handle: '+255 796 339 436',
     href: 'https://wa.me/255796339436?s=t',
-    iconSrc: '/assets/aistudio/download__2__f82bf86b.png',
+    iconName: 'logo-whatsapp',
     external: true,
   },
   {
@@ -70,7 +71,7 @@ const SOCIAL_LINKS: {
     label: 'Instagram',
     handle: '@ard.sing',
     href: 'https://www.instagram.com/ard.sing',
-    iconSrc: '/assets/aistudio/download_638288a0.png',
+    iconName: 'logo-instagram',
     external: true,
   },
   {
@@ -78,7 +79,7 @@ const SOCIAL_LINKS: {
     label: 'TikTok',
     handle: '@gamesiteonline',
     href: 'https://www.tiktok.com/@gamesiteonline',
-    iconSrc: '/assets/aistudio/1yaMcZljvS49tzIx_3fac76fe.webp',
+    iconName: 'logo-tiktok',
     external: true,
   },
   {
@@ -86,7 +87,7 @@ const SOCIAL_LINKS: {
     label: 'Facebook',
     handle: 'Profile',
     href: 'https://www.facebook.com/profile.php?id=61555020317398',
-    iconSrc: '/assets/aistudio/download__3__33006677.png',
+    iconName: 'logo-facebook',
     external: true,
   },
   {
@@ -94,7 +95,7 @@ const SOCIAL_LINKS: {
     label: 'YouTube',
     handle: '@gamesiteonline',
     href: 'https://youtube.com/@gamesiteonline?si=F28fRkA90qVoCdyE',
-    iconSrc: '/assets/aistudio/download__1__4929f92c.png',
+    iconName: 'logo-youtube',
     external: true,
   },
   {
@@ -102,18 +103,21 @@ const SOCIAL_LINKS: {
     label: 'Email',
     handle: 'gamesiteonlinetz@gmail.com',
     href: 'mailto:gamesiteonlinetz@gmail.com',
-    iconSrc: '/assets/aistudio/download__4__2d03c56e.png',
+    iconName: 'mail-outline',
     external: false,
   },
 ];
 
-const SocialIcon: React.FC<{ src: string; label: string }> = ({ src, label }) => {
+const SocialIcon: React.FC<{
+  name: React.ComponentProps<typeof Ionicons>['name'];
+  label: string;
+}> = ({ name, label }) => {
   return (
     <span
       aria-label={`${label} icon`}
       className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 overflow-hidden"
     >
-      <img src={src} alt="" aria-hidden="true" className="w-full h-full rounded-lg object-contain" />
+      <Ionicons name={name} size={21} color="#E9D5FF" aria-hidden={true} />
     </span>
   );
 };
@@ -742,7 +746,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 title={`${item.label} (${item.handle})`}
                 className="rounded-2xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 p-3 flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[82px]"
               >
-                <SocialIcon src={item.iconSrc} label={item.label} />
+                <SocialIcon name={item.iconName} label={item.label} />
                 <span className="text-[11px] font-medium text-[#E9D5FF] leading-tight">
                   {item.label}
                 </span>
@@ -956,7 +960,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 title={`${item.label} (${item.handle})`}
                 className="rounded-2xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 py-2.5 px-2 flex flex-col items-center justify-center gap-1.5 text-center transition-colors"
               >
-                <SocialIcon src={item.iconSrc} label={item.label} />
+                <SocialIcon name={item.iconName} label={item.label} />
                 <span className="text-[10px] font-medium text-[#E9D5FF] leading-tight">
                   {item.label}
                 </span>

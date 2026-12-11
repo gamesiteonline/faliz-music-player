@@ -106,6 +106,13 @@ const config: ExpoConfig = {
     "expo-asset",
     "expo-router",
     [
+      "expo-notifications",
+      {
+        icon: "./assets/images/android-icon-monochrome.png",
+        color: "#A855F7",
+      },
+    ],
+    [
       "expo-audio",
       {
         microphonePermission: "Allow $(PRODUCT_NAME) to access your microphone.",

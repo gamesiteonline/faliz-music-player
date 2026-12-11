@@ -16,6 +16,7 @@ import { PlaylistsScreen } from './components/PlaylistsScreen';
 import { ProfileModal } from './components/ProfileModal';
 import { SettingsScreen } from './components/SettingsScreen';
 import { TrackInfoModal } from './components/TrackInfoModal';
+import { NotificationPermissionPrompt } from './components/NotificationPermissionPrompt';
 import { LiquidBottomNav } from './components/ui/LiquidBottomNav';
 import { MusicProvider, useMusic } from './context/MusicContext';
 import type {
@@ -274,6 +275,7 @@ const FalizMusicShell: React.FC = () => {
       </div>
 
       {/* Toast Notification */}
+      <NotificationPermissionPrompt />
       <AnimatePresence>
         {statusMessage && (
           <motion.div

@@ -8,7 +8,7 @@ import { palette } from "@/components/faliz-ui";
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const bottomPadding = Platform.OS === "web" ? 10 : Math.max(insets.bottom, 8);
-  return <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: palette.cyan, tabBarInactiveTintColor: palette.muted, tabBarButton: HapticTab, tabBarStyle: [styles.bar, { height: 62 + bottomPadding, paddingBottom: bottomPadding }], tabBarLabelStyle: styles.label }}>
+  return <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: palette.cyan, tabBarInactiveTintColor: palette.muted, tabBarButton: HapticTab, tabBarStyle: Platform.OS === "web" ? { display: "none" } : [styles.bar, { height: 62 + bottomPadding, paddingBottom: bottomPadding }], tabBarLabelStyle: styles.label }}>
     <Tabs.Screen name="index" options={{ title: "Home", tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color as string} /> }} />
     <Tabs.Screen name="library" options={{ title: "Library", tabBarIcon: ({ color, size }) => <Ionicons name="disc-outline" size={size} color={color as string} /> }} />
     <Tabs.Screen name="playlists" options={{ title: "Playlists", tabBarIcon: ({ color, size }) => <Ionicons name="albums-outline" size={size} color={color as string} /> }} />

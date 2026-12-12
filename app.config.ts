@@ -55,7 +55,7 @@ const publicRuntime = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.0.0",
+  version: "1.0.4",
   extra: publicRuntime,
   orientation: "portrait",
   icon: "./assets/images/icon.png",

@@ -671,7 +671,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           />
           <div className="space-y-0.5">
             <h2 className="text-2xl font-bold tracking-tight text-white">FALIZ MUSIC</h2>
-            <p className="text-xs font-mono-tabular text-[#C4B5FD]">Version 1.0.0</p>
+            <p className="text-xs font-mono-tabular text-[#C4B5FD]">Version 1.0.4</p>
             <p className="text-[11px] text-[#E9D5FF]/80">
               Fahad Mohamed · GameSiteOnline
             </p>
@@ -888,7 +888,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <SettingsRow
           icon={Info}
           title="About FALIZ MUSIC"
-          subtitle="Version 1.0.0 · Privacy Policy & Terms"
+          subtitle="Version 1.0.4 · Privacy Policy & Terms"
           onClick={() => setSubPage('about')}
         />
 
